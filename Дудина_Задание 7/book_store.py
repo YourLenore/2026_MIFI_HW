@@ -195,7 +195,32 @@ def change_quantity(catalog):
         print("ID и количество должны быть целыми числами.")
         return False
 
+# Поиск книги по названию
+def find_book_by_title(catalog):    
+    title = input("Введите название книги: ").strip()
 
+    if not title:
+        print("Название не может быть пустым.")
+        return False
+
+    found_books = []
+
+    for book_id, (book_title, price, quantity) in catalog.items():
+        if title.lower() in book_title.lower():
+            found_books.append((book_id, book_title, price, quantity))
+
+    if not found_books:
+        print(f"Книги с названием «{title}» не найдены.")
+        return False
+
+    print(f"\nНайденные книги с названием «{title}»:")
+    for book_id, book_title, price, quantity in found_books:
+        if quantity == 0:
+            print(f"{book_id}. {book_title} — {price} руб., нет в наличии")
+        else:
+            print(f"{book_id}. {book_title} — {price} руб., остаток: {quantity}")
+
+    return True
 # Главная функция программы
 def main():
     filename = Path(__file__).resolve().parent / "catalog.txt"
@@ -211,6 +236,7 @@ def main():
         print("3 — удалить книгу")
         print("4 — изменить цену")
         print("5 — изменить количество")
+        print("6 - найти книгу по названию")
         print("0 — сохранить и выйти")
 
         try:
@@ -234,6 +260,9 @@ def main():
 
         elif choice == 5:
             change_quantity(catalog)
+
+        elif choice == 6:
+            find_book_by_title(catalog)
 
         elif choice == 0:
             save_catalog(filename, catalog)
